@@ -2,11 +2,16 @@ name: dental-aura
 
 services:
   wordpress:
-    image: wordpress:php8.3-apache
+    build:
+      context: ./docker/wordpress
+      args:
+        APACHE_PORT: ${WORDPRESS_PORT:-8085}
+
+    image: dental-aura-wordpress:local
     restart: unless-stopped
 
     ports:
-      - "127.0.0.1:${WORDPRESS_PORT:-8085}:80"
+      - "127.0.0.1:${WORDPRESS_PORT:-8085}:${WORDPRESS_PORT:-8085}"
 
     environment:
       WORDPRESS_DB_HOST: db:3306
